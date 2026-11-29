@@ -61,6 +61,13 @@ public class BurningCharcoalBlock extends Block {
             BlockPos pos,
             RandomSource random) {
 
+        // Postpone processing if neighbouring chunks are unloaded.
+        if (!areNeighboursLoaded(level, pos)) {
+            level.scheduleTick(pos, this, CHECK_INTERVAL);
+            return;
+        }
+
+        // Destroy the block if exposed to air.
         if (isExposedToAir(level, pos)) {
             level.setBlockAndUpdate(
                     pos, Blocks.AIR.defaultBlockState()
@@ -69,6 +76,7 @@ public class BurningCharcoalBlock extends Block {
         }
 
         int progress = state.getValue(PROGRESS) + 1;
+
         // Convert to finished charcoal.
         if (progress >= MAX_PROGRESS) {
 
@@ -80,7 +88,6 @@ public class BurningCharcoalBlock extends Block {
             return;
         }
 
-
         // Save the current progress.
         level.setBlock(
                 pos,
@@ -89,6 +96,18 @@ public class BurningCharcoalBlock extends Block {
         );
 
         level.scheduleTick(pos, this, CHECK_INTERVAL);
+    }
+
+    private boolean areNeighboursLoaded(Level level, BlockPos pos) {
+
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+
+            if (!level.hasChunkAt(pos.relative(direction))) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     @Override
