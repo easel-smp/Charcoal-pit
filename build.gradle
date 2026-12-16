@@ -28,6 +28,9 @@ sourceSets.main.resources {
 
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
+    maven {
+        url = "https://api.modrinth.com/maven"
+    }
 }
 
 base {
@@ -137,6 +140,11 @@ dependencies {
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
+
+    // JEI 19.76.1.484 - NeoForge 1.21.1
+    compileOnly "maven.modrinth:u6dRKJwZ:Eynzc0hl"
+    localRuntime "maven.modrinth:u6dRKJwZ:Eynzc0hl"
+    localRuntime "maven.modrinth:7tEfOcA7:V6oWFnxW"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
